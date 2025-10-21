@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente - Sorteio Mercadão Ferroviários</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://mercadaodosferroviarios.com.br/wp-content/uploads/2022/11/cropped-logo-mercadao-32x32.png" sizes="32x32"/>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ====================================================== -->
+        <!-- LOGIN PAGE -->
+        <!-- ====================================================== -->
+        <section id="login-page" class="page active">
+            <div class="login-container">
+                <img src="https://mercadaodosferroviarios.com.br/wp-content/uploads/2022/11/logo-mercadao-horizontal.png" alt="Logo Mercadão Ferroviários" class="logo">
+                <h1>Sorteio de Prêmios</h1>
+                <p class="subtitle">A cada R$100 em compras, concorra a prêmios incríveis!</p>
+
+                <div id="login-form-container">
+                     <!-- Login form will be injected here by JS -->
+                </div>
+                
+                <div id="profile-selection" style="display: none;">
+                    <!-- This is now controlled by JS, will show the client login by default -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================== -->
+        <!-- CLIENTE PANEL -->
+        <!-- ====================================================== -->
+        <section id="cliente-panel" class="page">
+            <header class="panel-header">
+                <img src="https://mercadaodosferroviarios.com.br/wp-content/uploads/2022/11/logo-mercadao-horizontal.png" alt="Logo Mercadão Ferroviários" class="header-logo">
+                <div class="user-info">
+                    <span id="cliente-welcome"></span>
+                    <button id="cliente-logout" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+                </div>
+            </header>
+            <main class="panel-main">
+                <div class="banner">
+                    <div class="banner-content">
+                        <h2>🛒 Bem-vindo ao Sorteio Mercadão! 🛒</h2>
+                        <p>Suas compras valem a chance de ganhar prêmios incríveis!</p>
+                    </div>
+                </div>
+                <div class="status-cards">
+                    <div class="card">
+                        <h3><i class="fa-solid fa-receipt"></i> Compras Registradas</h3>
+                        <p id="compras-registradas">0</p>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fa-solid fa-ticket"></i> Números da Sorte</h3>
+                        <p id="numeros-recebidos">0</p>
+                    </div>
+                    <div class="card highlight">
+                        <h3><i class="fa-solid fa-star"></i> Sua Chance de Ganhar</h3>
+                        <p>Imperdível!</p>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <div class="action-box">
+                        <h3>Cadastre sua Nota Fiscal</h3>
+                        <p>Use a câmera para ler o QR Code ou insira os dados manualmente.</p>
+                        <button id="scan-qr-btn" class="action-btn"><i class="fa-solid fa-qrcode"></i> Ler QR Code da Nota</button>
+                        <form id="manual-register-form">
+                            <div class="input-group">
+                                <label for="manual-cnpj">CNPJ da Loja</label>
+                                <input type="text" id="manual-cnpj" required placeholder="00.000.000/0000-00">
+                            </div>
+                            <div class="input-group">
+                                <label for="manual-nf">Nº da Nota Fiscal</label>
+                                <input type="text" id="manual-nf" required placeholder="000123456">
+                            </div>
+                            <div class="input-group">
+                                <label for="manual-valor">Valor Total da Compra (R$)</label>
+                                <input type="number" step="0.01" id="manual-valor" required placeholder="150.50">
+                            </div>
+                            <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Enviar Compra</button>
+                        </form>
+                         <input type="file" id="qr-file-input" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="lucky-numbers-box">
+                        <h3>Seus Números da Sorte</h3>
+                        <ul id="lucky-numbers-list">
+                           <!-- Números da sorte serão inseridos aqui -->
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+    
+    <!-- Custom Alert Modal -->
+    <div id="custom-alert" class="modal">
+        <div class="modal-content">
+            <h3 id="alert-title"></h3>
+            <p id="alert-message"></p>
+            <button id="alert-ok-btn" class="submit-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="cliente.js"></script>
+</body>
+</html>
