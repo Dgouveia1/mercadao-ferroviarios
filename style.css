@@ -95,7 +95,7 @@ button, input {
 }
 
 .login-container .logo {
-    max-width: 250px;
+    max-width: 180px;
     margin-bottom: 1.5rem;
 }
 
@@ -147,7 +147,7 @@ button, input {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1.5rem;
+    padding: 0.5rem 1.5rem;
     background: var(--cor-fundo-painel);
     box-shadow: 0 4px 10px var(--cor-sombra);
     position: sticky;
@@ -156,7 +156,7 @@ button, input {
 }
 
 .header-logo {
-    height: 45px;
+    height: 60px;
 }
 
 .user-info {
@@ -380,7 +380,6 @@ button, input {
 .sidebar-logo {
     max-width: 150px;
     margin-bottom: 0.5rem;
-    filter: brightness(0) invert(1);
 }
 
 .sidebar-nav ul {
